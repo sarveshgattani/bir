@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Memories</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial;
+  background:linear-gradient(45deg,#ffc2e2,#c77dff);
+  color:white;
+  overflow:hidden;
+}
+
+.frame{
+  margin-top:40px;
+  border:10px solid white;
+  border-radius:20px;
+  padding:10px;
+  display:inline-block;
+  background:white;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Auto adjust image */
+img{
+  width:80vw;
+  max-width:400px;
+  height:60vh;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  to{ transform:translateY(-100vh); opacity:0;}
+}
+.cv{
+  color:rebeccapurple;
+  box-shadow: #c77dff;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+</style>
+</head>
+<body style="background-image: url('b8.jpg'); 
+             background-size: cover;
+             background-position: center;
+             background-repeat: no-repeat;">
+
+<h1 class="cv">Beautiful Memories 💜</h1>
+
+<div class="frame">
+<img id="slide" src="photo1.jpeg">
+</div>
+
+<audio id="song" src="birthday.mp3" loop></audio>
+
+<script>
+let song=document.getElementById("song");
+
+/* continue music */
+if(localStorage.getItem("playMusic")=="yes"){
+  song.play();
+}
+
+let images=[
+"photo1.jpeg",
+"photo2.jpeg",
+"photo3.jpeg",
+"photo4.jpeg"
+];
+
+let i=0;
+setInterval(()=>{
+  i=(i+1)%images.length;
+  document.getElementById("slide").src=images[i];
+},2000);
+
+/* hearts */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💜";
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(20+Math.random()*30)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
